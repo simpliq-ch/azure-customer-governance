@@ -7,7 +7,7 @@ var category = 'MSP Governance'
 var allowedLocationsPolicyParameter = format('[parameters(\'{0}\')]', 'allowedLocations')
 var requiredTagsPolicyParameter = format('[parameters(\'{0}\')]', 'requiredTags')
 var effectPolicyParameter = format('[parameters(\'{0}\')]', 'effect')
-var currentTagFieldExpression = format('[concat(\'tags[\', current(\'{0}\'), \']\')]', 'tagName')
+var currentTagNameExpression = format('[current(\'{0}\')]', 'tagName')
 
 resource allowedLocations 'Microsoft.Authorization/policyDefinitions@2021-06-01' = {
   name: 'msp-audit-allowed-locations'
@@ -103,8 +103,8 @@ resource requiredTags 'Microsoft.Authorization/policyDefinitions@2021-06-01' = {
           value: requiredTagsPolicyParameter
           name: 'tagName'
           where: {
-            field: currentTagFieldExpression
-            exists: 'false'
+            field: 'tags'
+            notContainsKey: currentTagNameExpression
           }
         }
         greater: 0
