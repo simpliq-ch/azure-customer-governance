@@ -1,0 +1,46 @@
+name: Validate
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  validate:
+    name: Validate repository
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Validate JSON
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          Get-ChildItem -Path . -Recurse -Filter '*.json' | ForEach-Object {
+            Write-Host "Validating $($_.FullName)"
+            $isValid = Get-Content -LiteralPath $_.FullName -Raw | Test-Json
+            if (-not $isValid) {
+              throw "Invalid JSON: $($_.FullName)"
+            }
+          }
+
+      - name: Validate PowerShell syntax
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          Get-ChildItem -Path ./scripts -Filter '*.ps1' | ForEach-Object {
+            Write-Host "Parsing $($_.FullName)"
+            $tokens = $null
+            $errors = $null
+            [System.Management.Automation.Language.Parser]::ParseFile($_.FullName, [ref]$tokens, [ref]$errors) | Out-Null
+            if ($errors.Count -gt 0) {
+              $errors | Format-List | Out-String | Write-Error
+            }
+          }
+
+      - name: Set up Bicep
+        uses: azure/setup-bicep@v2
+
+      - name: Build Bicep
+        run: bicep build baseline/main.bicep

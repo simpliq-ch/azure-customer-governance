@@ -1,0 +1,61 @@
+name: Deploy Customer Baseline
+
+# Disabled template for future use.
+# Rename this file to deploy-customer.yml only after OIDC or federated identity
+# has been designed per customer. Do not add static customer credentials.
+
+on:
+  workflow_dispatch:
+    inputs:
+      customer:
+        description: Customer key, for example simpliq-test.
+        required: true
+        type: string
+      whatIfOnly:
+        description: Run Azure deployment What-If only.
+        required: true
+        default: true
+        type: boolean
+
+permissions:
+  id-token: write
+  contents: read
+
+jobs:
+  deploy:
+    name: Deploy customer baseline
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      # Future design:
+      # - Map each customer to an Azure federated identity.
+      # - Use azure/login with OIDC.
+      # - Keep tenant IDs and subscription IDs in customer config only.
+      # - Do not store secrets or customer passwords in GitHub.
+      #
+      # Example placeholder:
+      #
+      # - name: Azure login
+      #   uses: azure/login@v2
+      #   with:
+      #     client-id: ${{ vars.AZURE_CLIENT_ID }}
+      #     tenant-id: ${{ vars.AZURE_TENANT_ID }}
+      #     subscription-id: ${{ vars.AZURE_SUBSCRIPTION_ID }}
+
+      - name: Validate customer config
+        shell: pwsh
+        run: ./scripts/Test-CustomerConfig.ps1 -Customer '${{ inputs.customer }}'
+
+      - name: Deploy customer baseline
+        shell: pwsh
+        run: |
+          if ('${{ inputs.whatIfOnly }}' -eq 'true') {
+            ./scripts/Deploy-CustomerBaseline.ps1 -Customer '${{ inputs.customer }}' -WhatIfOnly
+          }
+          else {
+            ./scripts/Deploy-CustomerBaseline.ps1 -Customer '${{ inputs.customer }}'
+          }
+

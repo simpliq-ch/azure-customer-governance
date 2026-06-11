@@ -1,0 +1,21 @@
+{
+  "customerKey": "customer-key",
+  "customerName": "Customer Name",
+  "tenantId": "00000000-0000-0000-0000-000000000000",
+  "defaultLocation": null,
+  "subscriptions": [
+    {
+      "subscriptionName": "Subscription Name",
+      "subscriptionId": "00000000-0000-0000-0000-000000000000",
+      "enabled": true
+    }
+  ],
+  "overrides": {
+    "allowedLocations": [],
+    "requiredTags": [],
+    "enforcementMode": "DoNotEnforce"
+  },
+  "policyOverrides": {},
+  "exemptions": []
+}
+

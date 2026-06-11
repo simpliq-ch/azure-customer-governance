@@ -1,0 +1,51 @@
+{
+  "baselineVersion": "1.0.0",
+  "defaultLocation": "switzerlandnorth",
+  "allowedLocations": [
+    "switzerlandnorth",
+    "switzerlandwest"
+  ],
+  "requiredTags": [
+    "Owner",
+    "CostCenter",
+    "Environment"
+  ],
+  "policies": {
+    "allowedLocations": {
+      "enabled": true,
+      "effect": "Audit",
+      "description": "Audit resources outside approved Azure regions."
+    },
+    "requiredTags": {
+      "enabled": true,
+      "effect": "Audit",
+      "description": "Audit resources missing required business tags."
+    },
+    "publicIpAudit": {
+      "enabled": true,
+      "effect": "Audit",
+      "description": "Audit public IP addresses."
+    },
+    "storageHttpsOnly": {
+      "enabled": true,
+      "effect": "Audit",
+      "description": "Audit storage accounts that do not enforce HTTPS traffic only."
+    },
+    "keyVaultSoftDelete": {
+      "enabled": true,
+      "effect": "Audit",
+      "description": "Audit Key Vaults without soft delete enabled."
+    },
+    "nsgOpenManagementPorts": {
+      "enabled": true,
+      "effect": "Audit",
+      "description": "Audit NSG rules exposing RDP or SSH from Internet."
+    },
+    "diagnosticsAudit": {
+      "enabled": true,
+      "effect": "AuditIfNotExists",
+      "description": "Audit resources without diagnostic settings."
+    }
+  }
+}
+

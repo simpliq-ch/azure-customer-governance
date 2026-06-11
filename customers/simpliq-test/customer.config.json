@@ -1,0 +1,30 @@
+{
+  "customerKey": "simpliq-test",
+  "customerName": "Simpliq Test",
+  "tenantId": "716fbe10-3f25-4262-8dfd-e411a16879b1",
+  "defaultLocation": "switzerlandnorth",
+  "subscriptions": [
+    {
+      "subscriptionName": "Simpliq Test",
+      "subscriptionId": "de8062b8-4687-44f1-8056-dc54d8282ece",
+      "enabled": true
+    }
+  ],
+  "overrides": {
+    "allowedLocations": [
+      "switzerlandnorth",
+      "switzerlandwest",
+      "westeurope"
+    ],
+    "requiredTags": [
+      "Owner",
+      "CostCenter",
+      "Environment",
+      "Project"
+    ],
+    "enforcementMode": "DoNotEnforce"
+  },
+  "policyOverrides": {},
+  "exemptions": []
+}
+
