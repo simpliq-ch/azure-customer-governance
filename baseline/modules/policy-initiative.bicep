@@ -16,6 +16,12 @@ param policyDefinitionIds object
 param policyEffects object
 
 var category = 'MSP Governance'
+var allowedLocationsInitiativeParameter = format('[parameters(\'{0}\')]', 'allowedLocations')
+var requiredTagsInitiativeParameter = format('[parameters(\'{0}\')]', 'requiredTags')
+var allowedLocationsEffectInitiativeParameter = format('[parameters(\'{0}\')]', 'allowedLocationsEffect')
+var requiredTagsEffectInitiativeParameter = format('[parameters(\'{0}\')]', 'requiredTagsEffect')
+var publicIpAuditEffectInitiativeParameter = format('[parameters(\'{0}\')]', 'publicIpAuditEffect')
+var nsgOpenManagementPortsEffectInitiativeParameter = format('[parameters(\'{0}\')]', 'nsgOpenManagementPortsEffect')
 
 resource initiative 'Microsoft.Authorization/policySetDefinitions@2021-06-01' = {
   name: 'msp-governance-baseline'
@@ -99,10 +105,10 @@ resource initiative 'Microsoft.Authorization/policySetDefinitions@2021-06-01' = 
         policyDefinitionId: policyDefinitionIds.allowedLocations
         parameters: {
           allowedLocations: {
-            value: '[[parameters(\'allowedLocations\')]'
+            value: allowedLocationsInitiativeParameter
           }
           effect: {
-            value: '[[parameters(\'allowedLocationsEffect\')]'
+            value: allowedLocationsEffectInitiativeParameter
           }
         }
       }
@@ -111,10 +117,10 @@ resource initiative 'Microsoft.Authorization/policySetDefinitions@2021-06-01' = 
         policyDefinitionId: policyDefinitionIds.requiredTags
         parameters: {
           requiredTags: {
-            value: '[[parameters(\'requiredTags\')]'
+            value: requiredTagsInitiativeParameter
           }
           effect: {
-            value: '[[parameters(\'requiredTagsEffect\')]'
+            value: requiredTagsEffectInitiativeParameter
           }
         }
       }
@@ -123,7 +129,7 @@ resource initiative 'Microsoft.Authorization/policySetDefinitions@2021-06-01' = 
         policyDefinitionId: policyDefinitionIds.publicIpAudit
         parameters: {
           effect: {
-            value: '[[parameters(\'publicIpAuditEffect\')]'
+            value: publicIpAuditEffectInitiativeParameter
           }
         }
       }
@@ -132,7 +138,7 @@ resource initiative 'Microsoft.Authorization/policySetDefinitions@2021-06-01' = 
         policyDefinitionId: policyDefinitionIds.nsgOpenManagementPorts
         parameters: {
           effect: {
-            value: '[[parameters(\'nsgOpenManagementPortsEffect\')]'
+            value: nsgOpenManagementPortsEffectInitiativeParameter
           }
         }
       }

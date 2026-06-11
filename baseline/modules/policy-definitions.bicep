@@ -4,6 +4,10 @@ targetScope = 'subscription'
 param baselineVersion string
 
 var category = 'MSP Governance'
+var allowedLocationsPolicyParameter = format('[parameters(\'{0}\')]', 'allowedLocations')
+var requiredTagsPolicyParameter = format('[parameters(\'{0}\')]', 'requiredTags')
+var effectPolicyParameter = format('[parameters(\'{0}\')]', 'effect')
+var currentTagFieldExpression = format('[concat(\'tags[\', current(\'{0}\'), \']\')]', 'tagName')
 
 resource allowedLocations 'Microsoft.Authorization/policyDefinitions@2021-06-01' = {
   name: 'msp-audit-allowed-locations'
@@ -46,7 +50,7 @@ resource allowedLocations 'Microsoft.Authorization/policyDefinitions@2021-06-01'
           }
           {
             field: 'location'
-            notIn: '[[parameters(\'allowedLocations\')]'
+            notIn: allowedLocationsPolicyParameter
           }
           {
             field: 'location'
@@ -55,7 +59,7 @@ resource allowedLocations 'Microsoft.Authorization/policyDefinitions@2021-06-01'
         ]
       }
       then: {
-        effect: '[[parameters(\'effect\')]'
+        effect: effectPolicyParameter
       }
     }
   }
@@ -96,17 +100,17 @@ resource requiredTags 'Microsoft.Authorization/policyDefinitions@2021-06-01' = {
     policyRule: {
       if: {
         count: {
-          value: '[[parameters(\'requiredTags\')]'
+          value: requiredTagsPolicyParameter
           name: 'tagName'
           where: {
-            field: '[[concat(\'tags[\', current(\'tagName\'), \']\')]'
+            field: currentTagFieldExpression
             exists: 'false'
           }
         }
         greater: 0
       }
       then: {
-        effect: '[[parameters(\'effect\')]'
+        effect: effectPolicyParameter
       }
     }
   }
@@ -143,7 +147,7 @@ resource publicIpAddresses 'Microsoft.Authorization/policyDefinitions@2021-06-01
         equals: 'Microsoft.Network/publicIPAddresses'
       }
       then: {
-        effect: '[[parameters(\'effect\')]'
+        effect: effectPolicyParameter
       }
     }
   }
@@ -228,7 +232,7 @@ resource nsgOpenManagementPorts 'Microsoft.Authorization/policyDefinitions@2021-
         ]
       }
       then: {
-        effect: '[[parameters(\'effect\')]'
+        effect: effectPolicyParameter
       }
     }
   }
